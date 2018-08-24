@@ -10,11 +10,11 @@ The RPC server embedded in the Aion Kernel is a simple HTTP server, that impplem
 
 > This application note is current as of the Ethereum JSON RPC API Spec 2018-08-22 revision. 
 
-Following are the details on the Aion Kernel RPC server's non-compliance & deviations with the [Ethereum JSON RPC API Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC). Apart from the below-mentioned exceptions, the Aion RPC server in in-compliance with all other specifications defined in the afore-mentioned specification.
+Following are the details on the Aion Kernel RPC server's non-compliance & deviations with the [Ethereum JSON RPC API Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC). Apart from the below-mentioned exceptions, the Aion RPC server is in-compliance with all other requirements defined in the aforementioned specification.
 
 #### 1.1.1 No Implementation 
 
-The following methods were not implemented. Calling these methods will result in a METHOD_NOT_FOUND (-32601) error. Rationale for non-implementation provided. 
+The following methods were not implemented. Calling these methods will result in a METHOD_NOT_FOUND (-32601) error. Rationale for non-implementation is provided. 
 
 ##### 1.1.1.1 Uncle-related Functions
 
@@ -34,7 +34,7 @@ The following compilers are not supported. Currently, only the language supporte
 
 ##### 1.1.1.3 Mining-related Functions
 
-The functionality represented by the following functions is implemented instead as part of the `stratum` API submodule.
+The functionality represented by the following functions is implemented as part of the `stratum` API submodule.
 
 * `eth_getWork`
 * `eth_submitWork`
@@ -42,7 +42,7 @@ The functionality represented by the following functions is implemented instead 
 ##### 1.1.1.3 Direct DB Writes and Whisper
 
 * `db_*`
-   * The database APIs have been deprecated by the Ethereum Spec.
+   * The database APIs have been deprecated in the Ethereum Spec.
 * `shh_*`
    * Aion currently does not support the Whisper protocol
 
@@ -60,27 +60,27 @@ The following are deviations in the implementation
 
 The equivalent of Gas in Aion is Nrg. To promote usage of Aion nomenclature, in addition to the `gas*` field definitions, the user can interchably read the equivalent field definitions as `nrg*`. 
 
-For all requests that respond with a Transaction object, in addition to the `gas*` field, the following `nrg*` fields are also returned (containing the same data)
+For all requests that respond with a [Transaction object](https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_gettransactionbyhash), in addition to the `gas*` field, the following `nrg*` fields are also returned (containing the same data)
 
 * `gas` <-> `nrg` 
 * `gasPrice` <-> `nrgPrice`
 
-For all requests that respond with a Transaction Receipt object, in addition to the `gas*` field, the following `nrg*` fields are also returned (containing the same data)
+For all requests that respond with a [Transaction Receipt object](https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_gettransactionreceipt), in addition to the `gas*` field, the following `nrg*` fields are also returned (containing the same data)
 
 * `gasUsed` <-> `nrgUsed`
 
 #### 1.1.3 Deprecated Endpoints
 
-We do not reccommend the use of the following endpoints, which may me removed in a later release:
+We do not recommend the use of the following endpoints, which may me removed in a later release:
 
 * `eth_sign`
-   * This method signs an arbitrary using the Ethereum message format, as defined in the Spec. In the future, an implementation of an Aion message signature will be implemented and exposed (probably `aion_sign`). The `eth_sign` method **should not be used to sign Aion transactions**.
+   * This method signs an arbitrary message using the Ethereum message signature format, as defined in the Spec. In the future, an implementation of an Aion message signature will be implemented and exposed (perhaps as `aion_sign`). The `eth_sign` method **should not be used to sign Aion transactions**.
 * `web3_sha3`
-   * Most there for spec-compliance. Does not make sense to be exposed any more. **You should not be sending data to get hashed to the kernel API server.** Please consider a client-side crypto library like Sodium to hash and sign messages on the client-side since that is more efficient and secure. 
+   * Mostly there for spec-compliance. Does not make sense to be exposed any more. **You should not be sending data to get hashed to the kernel API server**. Please consider a client-side crypto library like Sodium to hash and sign messages on the client-side since that is more efficient and secure. 
 
 #### 1.1.4 Filter Implementation
 
-Filters are the only stateful component of an otherwise stateless API. The spec provides no guidance on the following topics, therefore we outline the design decisions made in the course of the Aion implementation of the Ethereum JSON RPC filter functionlity: 
+Filters are the only stateful component of this otherwise stateless API. The spec provides no guidance on the following topics, therefore we outline the design decisions made in the course of Aion's implementation of the Ethereum JSON RPC filter functionality: 
 
 #### 1.1.4.1 Filters Expiration
 
@@ -96,7 +96,7 @@ Attached filters are not persistent across restarts (i.e. upon kernel restart, a
 
 ##### 1.1.5 Curl Behaviour
 
-If you are following the Curl examples in the JSON RPC Spec, note that when using the `nano` (NanoHttpd) server vendor, you need to put `-H "Content-Type: application/json"` at the start of the call, because the --data option sets the content type to application/x-www-form-urlencoded.
+If you are following the Curl examples in the JSON RPC Spec, note that when using the `nano` (NanoHttpd) server vendor, you need to put `-H "Content-Type: application/json"` at the start of the call, because the --data option sets the content type to `application/x-www-form-urlencoded`.
 
 Curl calls work with `undertow` without the json header definition `-H "Content-Type: application/json"` (optional).
 
@@ -104,32 +104,30 @@ Curl calls work with `undertow` without the json header definition `-H "Content-
 
 > This application note is current as of the RPC 2.0 Spec 2013-01-04 revision. 
 
-Following are the details on the Aion Kernel RPC server's non-compliance with the [RPC 2.0 Specification](https://www.jsonrpc.org/specification). Quoted are the spec section numbers, followed by spec deviations (non-compliance).
+Following are the details on the Aion Kernel RPC server's non-compliance with the [RPC 2.0 Specification](https://www.jsonrpc.org/specification). Quoted are the spec section numbers, followed by spec deviations (non-compliance). Apart from the below-mentioned exceptions, the Aion RPC server in in-compliance with all other specifications defined in the aforementioned spec.
 
 **Spec section 4: "Request object"**
 
-* Aion RPC server ignores the `jsonrpc` member field altogether; user can pass in anything
-* Aion RPC server relaxes the condition that `id` MUST be present; user can choose not to pass in an `id`
+* Aion RPC server ignores the `jsonrpc` member field altogether; user can omit this field or pass in any value they choose
+* Aion RPC server relaxes the condition that `id` MUST be present; user can choose not to pass in an `id` and the object will still be treated as a normal "Request".
 
 **Spec section 4.1: "Notification"**
 
-* Request objects without an "id" member are treated as a normal "Request" (No notion of notifications)
+* Request objects without an "id" member are treated as a normal "Request" (No notion of notifications in the Aion RPC server implementation)
 
 **Spec section 4.2: "Parameter Structures"**
 
-* Since the Ethereum RPC Api Spec only defines the parameters "by-position", there is no formal definition of the parameter structure "by-name". Most (but not all) the RPC function call implementations check if the structured value for params is an object or array and checks for approprate parameters by name, but since we have not published the parameter names publically, **for all intents and purposes, parameters "by-name" are not publically supported**; in the future, we may publish the parameters "by-name" as part of our Api docs.
+* Since the Ethereum RPC Api Spec only defines the parameters "by-position", there is no formal definition of the parameter structure "by-name". Most (but not all) the RPC function call implementations internally check if the structured value for params is an object or array and checks for approprate parameters by name, but since we have not published the parameter names publically, **for all intents and purposes, parameters "by-name" are not publically supported**; in the future, we may publish the parameters "by-name" as part of our Api docs.
 
 **Spec section 6: "Batch"**
 
 * Since the Aion RPC server has no notion of notifications, all guidance pertinent to handling notifications embedded in batch requests is not applicable. To reiterate, all objects contained in a batch are treated as a "Request". 
 
-Apart from the above-mentioned exceptions, the Aion RPC server in in-compliance with all other specifications defined in the [RPC 2.0 Spec](https://www.jsonrpc.org/specification) 2013-01-04 revision.
-
 ## 2. Configurations Overview
 
 > **Note** that you should not expose the rpc port to the public. If you are running a public-facing rpc server, we strongly recommend that you reverse-proxy the Aion Kernel's RPC server port via a "front-end" web-server like Apache or Nginx, and configure settings like CORS, SSL and Rate Limiting on there, rather than through rpc settings. The CORS, SSL and Rate Limiting settings should only be used in testing environments or environments where you don't have to worry about public-facing webserver concerns which require more feature-rich configurations for CORS, SSL and Rate Limiting than are exposed through the RPC configurations. 
 
-The following is a n overview of all the setting exposed for the RPC server. For typical use-cases, you only need to worry about setting the ip and port correctly as the defaults out of the box should be sufficient. For advanced users or users running the RPC server in a production setting, the following sections provide details on exactly what each configuration setting does and when to use it.
+The following is an overview of all the setting exposed for the RPC server. For typical use-cases, you only need to worry about setting the ip and port correctly as the defaults out of the box should be sufficient. For advanced users or users running the RPC server in a production setting, the following sections provide details on exactly what each configuration setting does and when to use it.
 
 ```xml
 <rpc active="true" ip="127.0.0.1" port="8545">
