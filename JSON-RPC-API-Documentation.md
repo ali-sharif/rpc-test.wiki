@@ -10,7 +10,7 @@ The RPC server embedded in the Aion Kernel is a simple HTTP server, that impplem
 
 > This application note is current as of the Ethereum JSON RPC API Spec 2018-08-22 revision. 
 
-Following are the details on the Aion Kernel RPC server's non-compliance & deviations with the [Ethereum JSON RPC API Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC). Apart from the below-mentioned exceptions, the Aion RPC server is in-compliance with all other requirements defined in the aforementioned specification.
+Following are the details on the Aion Kernel RPC server's non-compliance & deviations with the [Ethereum JSON RPC API Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC). **Apart from the below-mentioned exceptions, the Aion RPC server is in-compliance with all other requirements defined in the aforementioned specification.**
 
 ### 2.1 No Implementation 
 
@@ -104,7 +104,7 @@ Curl calls work with `undertow` without the json header definition `-H "Content-
 
 > This application note is current as of the RPC 2.0 Spec 2013-01-04 revision. 
 
-Following are the details on the Aion Kernel RPC server's non-compliance with the [RPC 2.0 Specification](https://www.jsonrpc.org/specification). Quoted are the spec section numbers, followed by spec deviations (non-compliance). Apart from the below-mentioned exceptions, the Aion RPC server in in-compliance with all other specifications defined in the aforementioned spec.
+Following are the details on the Aion Kernel RPC server's non-compliance with the [RPC 2.0 Specification](https://www.jsonrpc.org/specification). Quoted are the spec section numbers, followed by spec deviations (non-compliance). **Apart from the below-mentioned exceptions, the Aion RPC server in in-compliance with all other specifications defined in the aforementioned spec.**
 
 **Spec section 4: "Request object"**
 
