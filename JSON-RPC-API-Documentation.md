@@ -4,7 +4,7 @@
 
 The RPC server embedded in the Aion Kernel is a simple HTTP server, that impplements the [Ethereum JSON RPC Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC) with minor exceptions listed below. In addition, the Aion RPC server is compliant with the [JSON RPC 2.0 Spec](https://www.jsonrpc.org/specification), with minor exceptions listed below.
 
-"Wbb3" clients like [web3.js](https://github.com/aionnetwork/aion_web3) and [web3.py](https://github.com/ethereum/web3.py) are essentially language-specific wrappers around this JSON RPC Api. Therefore, if you are using Web3 to connect to Aion, you are essentially consuming the JSON RPC Api.
+"Wbb3" clients like [web3.js](https://github.com/aionnetwork/aion_web3) and [web3.py](https://github.com/ethereum/web3.py) are essentially language-specific wrappers around this JSON RPC API. Therefore, if you are using Web3 to connect to Aion, you are essentially consuming the JSON RPC API.
 
 ## 2. Ethereum JSON RPC API Spec Deviations
 
@@ -117,7 +117,7 @@ Following are the details on the Aion Kernel RPC server's non-compliance with th
 
 **Spec section 4.2: "Parameter Structures"**
 
-* Since the Ethereum RPC Api Spec only defines the parameters "by-position", there is no formal definition of the parameter structure "by-name". Most (but not all) the RPC function call implementations internally check if the structured value for params is an object or array and checks for approprate parameters by name, but since we have not published the parameter names publically, **for all intents and purposes, parameters "by-name" are not publically supported**; in the future, we may publish the parameters "by-name" as part of our Api docs.
+* Since the Ethereum RPC API Spec only defines the parameters "by-position", there is no formal definition of the parameter structure "by-name". Most (but not all) the RPC function call implementations internally check if the structured value for params is an object or array and checks for approprate parameters by name, but since we have not published the parameter names publically, **for all intents and purposes, parameters "by-name" are not publically supported**; in the future, we may publish the parameters "by-name" as part of our API docs.
 
 **Spec section 6: "Batch"**
 
@@ -197,9 +197,9 @@ The following is an overview of all the setting exposed for the RPC server. For 
 * `<filters-enabled>` - enable / disable filters in rpc server
    * *possible values*: `false`, `true` (default)
 
-## 5. API's Enabled
+## 5. APIs Enabled
 
-For security, the RPC server endpoints are grouped into "API's" (collection of related methods, which require similar priviledges to kernel state and resources). You can choose to enabled the appropriate API's based on the security restrictions you want to impose to the consumers of the RPC server. API groups can be enabled using the `<>` setting, providing a comma separated list of API's you wish to enable.
+For security, the RPC server endpoints are grouped into "APIs" (collection of related methods, which require similar priviledges to kernel state and resources). You can choose to enabled the appropriate APIs based on the security restrictions you want to impose to the consumers of the RPC server. API groups can be enabled using the `<>` setting, providing a comma separated list of APIs you wish to enable.
 
 ```xml
 <rpc active="true" ip="127.0.0.1" port="8545">
@@ -209,12 +209,12 @@ For security, the RPC server endpoints are grouped into "API's" (collection of r
 </rpc>
 ```
 
-### 5.1 Api Groups Available
+### 5.1 API Groups Available
 
 * *web3* - all calls that start with *web3_* in the [Ethereum JSON RPC Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC)
 * *net* - all calls that start with *net_* in the [Ethereum JSON RPC Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC)
 * *eth* - all calls that start with *eth_* in the [Ethereum JSON RPC Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC)
-* *personal* - limited set of the [Ethereum Management API's](https://github.com/ethereum/go-ethereum/wiki/Management-APIs) implemented by Aion Kernel:
+* *personal* - limited set of the [Ethereum Management APIs](https://github.com/ethereum/go-ethereum/wiki/Management-APIs) implemented by Aion Kernel:
    * personal_unlockAccount
    * personal_listAccounts
    * personal_lockAccount
