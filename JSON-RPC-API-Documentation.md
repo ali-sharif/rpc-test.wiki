@@ -6,17 +6,17 @@ The RPC server embedded in the Aion Kernel is a simple HTTP server, that impplem
 
 "Wbb3" clients like [web3.js](https://github.com/aionnetwork/aion_web3) and [web3.py](https://github.com/ethereum/web3.py) are essentially language-specific wrappers around this JSON RPC Api. Therefore, if you are using Web3 to connect to Aion, you are essentially consuming the JSON RPC Api.
 
-### 1.1 Ethereum JSON RPC API Spec Deviations
+### 2. Ethereum JSON RPC API Spec Deviations
 
 > This application note is current as of the Ethereum JSON RPC API Spec 2018-08-22 revision. 
 
 Following are the details on the Aion Kernel RPC server's non-compliance & deviations with the [Ethereum JSON RPC API Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC). Apart from the below-mentioned exceptions, the Aion RPC server is in-compliance with all other requirements defined in the aforementioned specification.
 
-#### 1.1.1 No Implementation 
+#### 2.1 No Implementation 
 
 The following methods were not implemented. Calling these methods will result in a METHOD_NOT_FOUND (-32601) error. Rationale for non-implementation is provided. 
 
-##### 1.1.1.1 Uncle-related Functions
+##### 2.1.1 Uncle-related Functions
 
 The following Spec-defined functions deal with Uncles, which are not part of the Aion protocol:
 
@@ -25,38 +25,38 @@ The following Spec-defined functions deal with Uncles, which are not part of the
 * `eth_getUncleByBlockHashAndIndex`
 * `eth_getUncleByBlockNumberAndIndex`
 
-##### 1.1.1.2 Unsupported Compilers
+##### 2.1.2 Unsupported Compilers
 
 The following compilers are not supported. Currently, only the language supported by Aion is the Solidity-on-Aion-FVM.   
 
 * `eth_compileLLL`
 * `eth_compileSerpent`
 
-##### 1.1.1.3 Mining-related Functions
+##### 2.1.3 Mining-related Functions
 
 The functionality represented by the following functions is implemented as part of the `stratum` API submodule.
 
 * `eth_getWork`
 * `eth_submitWork`
 
-##### 1.1.1.3 Direct DB Writes and Whisper
+##### 2.1.4 Direct DB Writes and Whisper
 
 * `db_*`
    * The database APIs have been deprecated in the Ethereum Spec.
 * `shh_*`
    * Aion currently does not support the Whisper protocol
 
-#### 1.1.2 Implementation Deviations
+#### 2.2 Implementation Deviations
 
 The following are deviations in the implementation 
 
-##### 1.1.2.1 Pending Blocks and Transactions
+##### 2.2.1 Pending Blocks and Transactions
 
 * `pending` status is not supported for as a [default block parameter](https://github.com/ethereum/wiki/wiki/JSON-RPC#the-default-block-parameter). Please do not send it as an input argument where a block tag is accepted as an argument.
 * eth_getBlockByHash does not return any pending blocks (only mainchain blocks)
 * eth_getTransactionByHash does not return any pending transactions (only transactions sealed into mainchain blocks)
 
-##### 1.1.2.2 Nrg / Gas Nomenclature 
+##### 2.2.2 Nrg / Gas Nomenclature 
 
 The equivalent of Gas in Aion is Nrg. To promote usage of Aion nomenclature, in addition to the `gas*` field definitions, the user can interchably read the equivalent field definitions as `nrg*`. 
 
@@ -69,7 +69,7 @@ For all requests that respond with a [Transaction Receipt object](https://github
 
 * `gasUsed` <-> `nrgUsed`
 
-#### 1.1.3 Deprecated Endpoints
+#### 2.3 Deprecated Endpoints
 
 We do not recommend the use of the following endpoints, which may me removed in a later release:
 
@@ -78,29 +78,29 @@ We do not recommend the use of the following endpoints, which may me removed in 
 * `web3_sha3`
    * Mostly there for spec-compliance. Does not make sense to be exposed any more. **You should not be sending data to get hashed to the kernel API server**. Please consider a client-side crypto library like Sodium to hash and sign messages on the client-side since that is more efficient and secure. 
 
-#### 1.1.4 Filter Implementation
+#### 2.4 Filter Implementation
 
 Filters are the only stateful component of this otherwise stateless API. The spec provides no guidance on the following topics, therefore we outline the design decisions made in the course of Aion's implementation of the Ethereum JSON RPC filter functionality: 
 
-#### 1.1.4.1 Filters Expiration
+#### 2.4.1 Filters Expiration
 
 All attached filters have an expiration of 5 minutes; if the filter is not polled (by calling `eth_etFilterChanges`) for 5 minutes, the filter is removed from the "installed" set (ie. the filter object will be removed from memory). 
 
-#### 1.1.4.2 Maximumm Events Returned
+#### 2.4.2 Maximumm Events Returned
 
 Each filter can accumulate a maximum of 1000 events at a time (ie. maximum events queue size = 1000), before it will stop accumulating any further events. Calls to `eth_etFilterChanges` flush the events queue. If you get 1000 events returned, please consider querying for a narrower range until you get less than 1000 events returned. 
 
-#### 1.1.4.3 Filters Reliability
+#### 2.4.3 Filters Reliability
 
 Attached filters are not persistent across restarts (i.e. upon kernel restart, all attached filters will be erased). Furthermore, the number of filters that can be "installed" is unbounded; be cautious exposing filter functionality publically.  
 
-##### 1.1.5 Curl Behaviour
+##### 2.5 Curl Behaviour
 
 If you are following the Curl examples in the JSON RPC Spec, note that when using the `nano` (NanoHttpd) server vendor, you need to put `-H "Content-Type: application/json"` at the start of the call, because the --data option sets the content type to `application/x-www-form-urlencoded`.
 
 Curl calls work with `undertow` without the json header definition `-H "Content-Type: application/json"` (optional).
 
-### 1.2 JSON RPC 2.0 (Google) Spec Deviations
+### 3. JSON RPC 2.0 (Google) Spec Deviations
 
 > This application note is current as of the RPC 2.0 Spec 2013-01-04 revision. 
 
@@ -123,7 +123,7 @@ Following are the details on the Aion Kernel RPC server's non-compliance with th
 
 * Since the Aion RPC server has no notion of notifications, all guidance pertinent to handling notifications embedded in batch requests is not applicable. To reiterate, all objects contained in a batch are treated as a "Request". 
 
-## 2. Configurations Overview
+## 4. Configurations Overview
 
 > **Note** that you should not expose the rpc port to the public. If you are running a public-facing rpc server, we strongly recommend that you reverse-proxy the Aion Kernel's RPC server port via a "front-end" web-server like Apache or Nginx, and configure settings like CORS, SSL and Rate Limiting on there, rather than through rpc settings. The CORS, SSL and Rate Limiting settings should only be used in testing environments or environments where you don't have to worry about public-facing webserver concerns which require more feature-rich configurations for CORS, SSL and Rate Limiting than are exposed through the RPC configurations. 
 
@@ -154,7 +154,7 @@ The following is an overview of all the setting exposed for the RPC server. For 
 </rpc>
 ```
 
-### 2.1 RPC Base Properties
+### 4.1 RPC Base Properties
 
 * `active` - enables / disables the rpc server module. 
    * *possible values*: `false`, `true` (default)
@@ -165,7 +165,7 @@ The following is an overview of all the setting exposed for the RPC server. For 
     * *possible values*: any integer in range [1, 65535]
     * *default*: `8545`
 
-### 2.2 RPC Settings
+### 4.2 RPC Settings
 
 * `<apis-enabled>` - comma-separated list of enabled api submodules
     * *possible values*: `web3`,`net`,`eth`,`ops`,`personal`,`stratum`
@@ -197,7 +197,7 @@ The following is an overview of all the setting exposed for the RPC server. For 
 * `<filters-enabled>` - enable / disable filters in rpc server
    * *possible values*: `false`, `true` (default)
 
-## 3. API's Enabled
+## 5. API's Enabled
 
 For security, the RPC server endpoints are grouped into "API's" (collection of related methods, which require similar priviledges to kernel state and resources). You can choose to enabled the appropriate API's based on the security restrictions you want to impose to the consumers of the RPC server. API groups can be enabled using the `<>` setting, providing a comma separated list of API's you wish to enable.
 
@@ -209,7 +209,7 @@ For security, the RPC server endpoints are grouped into "API's" (collection of r
 </rpc>
 ```
 
-### 3.1 Api Groups Available
+### 5.1 Api Groups Available
 
 * *web3* - all calls that start with *web3_* in the [Ethereum JSON RPC Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC)
 * *net* - all calls that start with *net_* in the [Ethereum JSON RPC Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC)
@@ -222,7 +222,7 @@ For security, the RPC server endpoints are grouped into "API's" (collection of r
 * *ops* - api calls to be consumed by foundation supported software like [Aion Explorer](https://dashboard.aion.network). **Do not rely on these endpoints**, since they are subject to change.
 * *stratum* - api calls used by mining clients
 
-## 4. RPC Server Vendor
+## 6. RPC Server Vendor
 
 Currently, the Aion kernel ships with two underlying http server implementations: [NanoHttpd](https://github.com/NanoHttpd/nanohttpd) and [Undertow](http://undertow.io). To switch between implementations, you can provide the `<vendor>` option to be either "*nano*" for NanoHttpd or "*undertow*" for Undertow. 
 
@@ -238,7 +238,7 @@ Currently, the Aion kernel ships with two underlying http server implementations
 </rpc>
 ```
 
-## 5. RPC Server Performance & Resource Utilization (Advanced)
+## 7. RPC Server Performance & Resource Utilization (Advanced)
 
 > **Note** that unless you really understand how http servers are put together or you have experience configuring web servers like Tomcat, Apache Httpd, Nginx, etc, **you should not need to touch these parameters**
 
@@ -255,14 +255,14 @@ We expose settings for the underlying http server that let you control various p
 </rpc>
 ```
 
-### 5.1 Worker Threads
+### 7.1 Worker Threads
 
 The `<worker-threads>` setting controls how many http requests the rpc server can concurrently handle. For both webserver vendor implementations, as requests arrive at the server, the processing of the request is dispatched to a thread pool. The `<worker-threads>` setting sizes the thread pool responsible for handling the http requests. 
 
 Defaults (if unset):
 * *NanoHttpd* & *Undertow*: `Math.max(Runtime.getRuntime().availableProcessors(), 2) * 8`
 
-### 5.2 IO Threads
+### 7.2 IO Threads
 
 The `<io-threads>` setting affects throughput under heavy request load. This setting only applies to `Undertow`. If you are at all familiar with Netty or Grizzly, the Undertow threading model works very similarly (since it's based on Java NIO); all incoming requests are first read on the io thread, and then dispatched off to the worker thread for processing. Only under very heavy load (hundreds-to-thousands of ~simultaneously arriving requests or very large request bodies) does this setting start affecting performance, since nominal payload-sized request reads are reasonable efficient.
 
@@ -270,7 +270,7 @@ Defaults (if unset):
 * *Undertow*: `Math.max(Runtime.getRuntime().availableProcessors(), 2)`
 * *NanoHttpd*: Not Applicable
 
-### 5.3 Request Queue Size
+### 7.3 Request Queue Size
 
 The `<request-queue-size>` setting affects throughput under heavy constant and bursty request loads. If a request arrives at the RPC server and no worker threads are available to handle the request, the request gets enqueued in a queue until a worker is available for dispatch. This setting lets you size this queue. In general, you should leave this queue size unbounded, unless you are running a public facing api and are concerned about DOS attacks. If you do decide to set this, set this at a fairly large number (at least 4096) to account for occasional bursty traffic. In addition, if you are using *Undertow*, enabling this setting will give you mild performance penalty, since enabling this feature adds the [RequestLimitingHandler](http://undertow.io/javadoc/1.3.x/io/undertow/server/handlers/RequestLimitingHandler.html) in the handler chain. 
 
@@ -280,11 +280,11 @@ Defaults (if unset):
 * *Undertow*: Unbounded
 * *NanoHttpd*: Unbounded
 
-## 6 RPC Server Debugging Options
+## 8 RPC Server Debugging Options
 
 A few debugging options are available to you through the Logger and the Rpc settings in the config file.
 
-### 6.1 Logger Settings
+### 8.1 Logger Settings
 
 In the logger settings block (see Section 3 for details) in the config file, the `<API>` module is set to `INFO` by default. 
 
@@ -345,7 +345,7 @@ By setting the `<API>` module to `TRACE`, you can log the above, plus get a full
 ==============================================================
 ```
 
-### 6.2 Stuck Thread Detector (RPC Config Setting)
+### 8.2 Stuck Thread Detector (RPC Config Setting)
 
 > **Note** that by default, this feature is enabled to faciliate debugging of edge-case concurrency bugs that may manifest themselves in the future in the API server implementation. Please don't disable it unless you're running a heavily loaded server and can't tolerate the negligible overhead introduced by this feature. 
 
@@ -371,7 +371,7 @@ Similar to Tomcat's [Stuck Thread Detection Valve](https://tomcat.apache.org/tom
 18-08-23 16:07:53.697 WARN  io.undertow.request [XNIO-1 I/O-2]: UT005073: Thread XNIO-1 task-24 (id=105) was previously reported to be stuck but has completed. It was active for approximately 120004 milliseconds. There is/are still 0 thread(s) that are monitored by this Valve and may be stuck.
 ```
 
-## 7. Enabling Cross-Origin Requests 
+## 9. Enabling Cross-Origin Requests 
 
 > **Note** that you if you have enabled CORS on a "front-end" web-server like Apache or Nginx, please disable it here, since you will get duplicate CORS headers, which will break your CORS requests from the browser. 
 
@@ -390,7 +390,7 @@ In addition, if you need to specify an exact origin (instead of the default "`*`
 
 **Note** that you do not need to set the `<cors-origin>` setting if you want to enable all origins, since enabling cors defaults to allowing all origins ("`*`").
 
-## 8. Advanced Configurations
+## 10. Advanced Configurations
 
 > **Note** that unless you know exactly what you're doing, please don't disable filters, since client libraries like web3.js depend on filters to detect state changes.   
 
@@ -408,7 +408,7 @@ Disable filters saves you on a little bit of processing if you are in a resource
 </rpc>
 ```
 
-## 9. RPC Server over HTTPS (Secured via SSL)
+## 11. RPC Server over HTTPS (Secured via SSL)
 
 To secure the rpc server with SSL, you will first need a valid SSL certificate, stored in a java keystore format (pkcs12 or jks). To secure the rpc server port, simply add an `ssl` block in the `<rpc>` section of `config.xml`, with properties `<enabled>` set to true and `<cert>` set to the full path of yor ssl certificate. Note that the rpc port is served over http by default if SSL is not explicitly enabled. Furthermore, the rpc server will not start if you have `<enabled>` set to **true**, but fail to provide a valid ssl certificate.  
 
@@ -433,7 +433,7 @@ Java keystores require a password for applications to unlock and use the certifi
 </rpc>
 ```
 
-### 9.1 Generating Self Signed Certificates
+### 11.1 Generating Self Signed Certificates
 
 The kernel provides a utility to generate your own self-signed SSL certificate: typing in the command: `./aion.sh -s create` and follow the prompts. This will create a certificate that is valid for the host `localhost` and the IP address `127.0.0.1`. To customize the host and IP address of the certificate, instead use the command `./aion.sh -s create <hostname> <ip>` and follow the prompts.
 
