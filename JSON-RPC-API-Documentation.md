@@ -6,17 +6,17 @@ The RPC server embedded in the Aion Kernel is a simple HTTP server, that impplem
 
 "Wbb3" clients like [web3.js](https://github.com/aionnetwork/aion_web3) and [web3.py](https://github.com/ethereum/web3.py) are essentially language-specific wrappers around this JSON RPC Api. Therefore, if you are using Web3 to connect to Aion, you are essentially consuming the JSON RPC Api.
 
-### 2. Ethereum JSON RPC API Spec Deviations
+## 2. Ethereum JSON RPC API Spec Deviations
 
 > This application note is current as of the Ethereum JSON RPC API Spec 2018-08-22 revision. 
 
 Following are the details on the Aion Kernel RPC server's non-compliance & deviations with the [Ethereum JSON RPC API Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC). Apart from the below-mentioned exceptions, the Aion RPC server is in-compliance with all other requirements defined in the aforementioned specification.
 
-#### 2.1 No Implementation 
+### 2.1 No Implementation 
 
 The following methods were not implemented. Calling these methods will result in a METHOD_NOT_FOUND (-32601) error. Rationale for non-implementation is provided. 
 
-##### 2.1.1 Uncle-related Functions
+#### 2.1.1 Uncle-related Functions
 
 The following Spec-defined functions deal with Uncles, which are not part of the Aion protocol:
 
@@ -25,38 +25,38 @@ The following Spec-defined functions deal with Uncles, which are not part of the
 * `eth_getUncleByBlockHashAndIndex`
 * `eth_getUncleByBlockNumberAndIndex`
 
-##### 2.1.2 Unsupported Compilers
+#### 2.1.2 Unsupported Compilers
 
 The following compilers are not supported. Currently, only the language supported by Aion is the Solidity-on-Aion-FVM.   
 
 * `eth_compileLLL`
 * `eth_compileSerpent`
 
-##### 2.1.3 Mining-related Functions
+#### 2.1.3 Mining-related Functions
 
 The functionality represented by the following functions is implemented as part of the `stratum` API submodule.
 
 * `eth_getWork`
 * `eth_submitWork`
 
-##### 2.1.4 Direct DB Writes and Whisper
+#### 2.1.4 Direct DB Writes and Whisper
 
 * `db_*`
    * The database APIs have been deprecated in the Ethereum Spec.
 * `shh_*`
    * Aion currently does not support the Whisper protocol
 
-#### 2.2 Implementation Deviations
+### 2.2 Implementation Deviations
 
 The following are deviations in the implementation 
 
-##### 2.2.1 Pending Blocks and Transactions
+#### 2.2.1 Pending Blocks and Transactions
 
 * `pending` status is not supported for as a [default block parameter](https://github.com/ethereum/wiki/wiki/JSON-RPC#the-default-block-parameter). Please do not send it as an input argument where a block tag is accepted as an argument.
 * eth_getBlockByHash does not return any pending blocks (only mainchain blocks)
 * eth_getTransactionByHash does not return any pending transactions (only transactions sealed into mainchain blocks)
 
-##### 2.2.2 Nrg / Gas Nomenclature 
+#### 2.2.2 Nrg / Gas Nomenclature 
 
 The equivalent of Gas in Aion is Nrg. To promote usage of Aion nomenclature, in addition to the `gas*` field definitions, the user can interchably read the equivalent field definitions as `nrg*`. 
 
@@ -69,7 +69,7 @@ For all requests that respond with a [Transaction Receipt object](https://github
 
 * `gasUsed` <-> `nrgUsed`
 
-#### 2.3 Deprecated Endpoints
+### 2.3 Deprecated Endpoints
 
 We do not recommend the use of the following endpoints, which may me removed in a later release:
 
@@ -78,7 +78,7 @@ We do not recommend the use of the following endpoints, which may me removed in 
 * `web3_sha3`
    * Mostly there for spec-compliance. Does not make sense to be exposed any more. **You should not be sending data to get hashed to the kernel API server**. Please consider a client-side crypto library like Sodium to hash and sign messages on the client-side since that is more efficient and secure. 
 
-#### 2.4 Filter Implementation
+### 2.4 Filter Implementation
 
 Filters are the only stateful component of this otherwise stateless API. The spec provides no guidance on the following topics, therefore we outline the design decisions made in the course of Aion's implementation of the Ethereum JSON RPC filter functionality: 
 
@@ -94,13 +94,13 @@ Each filter can accumulate a maximum of 1000 events at a time (ie. maximum event
 
 Attached filters are not persistent across restarts (i.e. upon kernel restart, all attached filters will be erased). Furthermore, the number of filters that can be "installed" is unbounded; be cautious exposing filter functionality publically.  
 
-##### 2.5 Curl Behaviour
+### 2.5 Curl Behaviour
 
 If you are following the Curl examples in the JSON RPC Spec, note that when using the `nano` (NanoHttpd) server vendor, you need to put `-H "Content-Type: application/json"` at the start of the call, because the --data option sets the content type to `application/x-www-form-urlencoded`.
 
 Curl calls work with `undertow` without the json header definition `-H "Content-Type: application/json"` (optional).
 
-### 3. JSON RPC 2.0 (Google) Spec Deviations
+## 3. JSON RPC 2.0 (Google) Spec Deviations
 
 > This application note is current as of the RPC 2.0 Spec 2013-01-04 revision. 
 
