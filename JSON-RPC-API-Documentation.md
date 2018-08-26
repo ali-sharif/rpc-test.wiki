@@ -171,7 +171,7 @@ The following is an overview of all the setting exposed for the RPC server. For 
     * *possible values*: `web3`,`net`,`eth`,`ops`,`personal`,`stratum`
     * *default*: "`web3, eth, ops, personal, stratum`"
 * `<vendor>` - http server implementation for rpc server
-    * *possible values*: `nano`,`undertow` (default)
+    * *possible values*: `nano` (deprecated),`undertow` (default)
 * `<cors-enabled>` - enable / disable cross origin requests against rpc server
     * *possible values*: `true`,`false` (default)
 * `<cors-origin>` - origin string populating `Access-Control-Allow-Origin` header
@@ -226,6 +226,8 @@ For security, the RPC server endpoints are grouped into "APIs" (collection of re
 
 Currently, the Aion kernel ships with two underlying http server implementations: [NanoHttpd](https://github.com/NanoHttpd/nanohttpd) and [Undertow](http://undertow.io). To switch between implementations, you can provide the `<vendor>` option to be either "*nano*" for NanoHttpd or "*undertow*" for Undertow. 
 
+**Note that the NanoHttpd implementation (`nano`) is deprecated and support for it will be dropped in the future.**
+
 **Note** that we recommend using **Undertow** since it's an actively maintained codebase from JBoss and is widely used in production systems.
 
 > **Note** that in the absence of a vendor option specified, the Aion Kernel defaults to **Undertow**.
@@ -271,6 +273,8 @@ Defaults (if unset):
 * *NanoHttpd*: Not Applicable
 
 ### 7.3 Request Queue Size
+
+**Note that unless you really know what you're doing, we DO NOT recommend you use this setting and leave the queue size unbounded. If you really need to be rate-limiting requests, please use a "front-end" http server which exposes a more easy-to-use interface to do rate-limiting**.
 
 The `<request-queue-size>` setting affects throughput under heavy constant and bursty request loads. If a request arrives at the RPC server and no worker threads are available to handle the request, the request gets enqueued in a queue until a worker is available for dispatch. This setting lets you size this queue. In general, you should leave this queue size unbounded, unless you are running a public facing api and are concerned about DOS attacks. If you do decide to set this, set this at a fairly large number (at least 4096) to account for occasional bursty traffic. In addition, if you are using *Undertow*, enabling this setting will give you mild performance penalty, since enabling this feature adds the [RequestLimitingHandler](http://undertow.io/javadoc/1.3.x/io/undertow/server/handlers/RequestLimitingHandler.html) in the handler chain. 
 
