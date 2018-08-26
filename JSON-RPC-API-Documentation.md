@@ -27,7 +27,7 @@ The following Spec-defined functions deal with Uncles, which are not part of the
 
 #### 2.1.2 Unsupported Compilers
 
-The following compilers are not supported. Currently, only the language supported by Aion is the Solidity-on-Aion-FVM.   
+The following compilers are not supported. Currently, the only language supported on Aion is the Solidity-on-Aion-FVM.   
 
 * `eth_compileLLL`
 * `eth_compileSerpent`
