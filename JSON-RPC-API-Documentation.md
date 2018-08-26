@@ -274,7 +274,7 @@ Defaults (if unset):
 
 ### 7.3 Request Queue Size
 
-**Note that unless you really know what you're doing, we DO NOT recommend you use this setting and leave the queue size unbounded. If you really need to be rate-limiting requests, please use a "front-end" http server which exposes a more easy-to-use interface to do rate-limiting**.
+> Note that unless you really know what you're doing, **we DO NOT recommend you use this setting and leave the queue size unbounded**. If you really need to be rate-limiting requests, please use a "front-end" http server which exposes a more easy-to-use interface to do rate-limiting.
 
 The `<request-queue-size>` setting affects throughput under heavy constant and bursty request loads. If a request arrives at the RPC server and no worker threads are available to handle the request, the request gets enqueued in a queue until a worker is available for dispatch. This setting lets you size this queue. In general, you should leave this queue size unbounded, unless you are running a public facing api and are concerned about DOS attacks. If you do decide to set this, set this at a fairly large number (at least 4096) to account for occasional bursty traffic. In addition, if you are using *Undertow*, enabling this setting will give you mild performance penalty, since enabling this feature adds the [RequestLimitingHandler](http://undertow.io/javadoc/1.3.x/io/undertow/server/handlers/RequestLimitingHandler.html) in the handler chain. 
 
