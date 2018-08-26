@@ -2,9 +2,9 @@
 
 ## 1. Introduction
 
-The RPC server embedded in the Aion Kernel is a simple HTTP server, that impplements the [Ethereum JSON RPC Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC) with minor exceptions listed below. In addition, the Aion RPC server is compliant with the [JSON RPC 2.0 Spec](https://www.jsonrpc.org/specification), with minor exceptions listed below.
+The RPC server embedded in the Aion Kernel is an HTTP server that implements the [Ethereum JSON RPC Spec](https://github.com/ethereum/wiki/wiki/JSON-RPC) with minor exceptions listed below. In addition, the Aion RPC server is compliant with the [JSON RPC 2.0 Spec](https://www.jsonrpc.org/specification), with minor exceptions listed below.
 
-"Wbb3" clients like [web3.js](https://github.com/aionnetwork/aion_web3) and [web3.py](https://github.com/ethereum/web3.py) are essentially language-specific wrappers around this JSON RPC API. Therefore, if you are using Web3 to connect to Aion, you are essentially consuming the JSON RPC API.
+"Wbb3" clients like [web3.js](https://github.com/aionnetwork/aion_web3) and [web3.py](https://github.com/ethereum/web3.py) are essentially language-specific wrappers around this JSON RPC API. Therefore, if you are using Web3 to connect to Aion, you are essentially consuming the Aion JSON RPC API.
 
 ## 2. Ethereum JSON RPC API Spec Deviations
 
