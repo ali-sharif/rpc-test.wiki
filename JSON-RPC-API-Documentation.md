@@ -48,7 +48,7 @@ The functionality represented by the following functions is implemented as part 
 
 ### 2.2 Implementation Deviations
 
-The following are deviations in the implementation 
+The following are implementation deviations from the Spec:  
 
 #### 2.2.1 Pending Blocks and Transactions
 
