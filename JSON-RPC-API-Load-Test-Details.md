@@ -37,7 +37,7 @@ Resource constriants:
 ||c=1, r=1000|c=20, r=1000|c=500, r=1000|
 |---|---|---|---|
 |Undertow| 812.38 / 100% | 1134.18 / 100% | 908.69 / 100% |
-|NanoHttpd| 22.58 / 100% | 55.69 / 98% | 84.62 / 55% ** |
+|NanoHttpd| 22.58 / 100% | 55.69 / 98% ** | 84.62 / 55% ** |
 
 **Legend: [avg requests per sec processed / success rate %]**
 
@@ -53,7 +53,7 @@ Resource constriants (maximum for 4 core i7-7700HQ, 16gb):
 ||c=1, r=1000|c=20, r=1000|c=500, r=1000|
 |---|---|---|---|
 |Undertow| 974.22 / 100% | 4994.15 / 100% | 1795.54 / 100% |
-|NanoHttpd| 22.63 / 100% | 430.26 / 100% | 421.41 / 56% ** |
+|NanoHttpd| 22.63 / 100% | 430.26 / 100% ** | 421.41 / 56% ** |
 
 **Legend: [avg requests per sec processed / success rate %]**
 
