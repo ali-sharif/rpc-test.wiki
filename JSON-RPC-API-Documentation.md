@@ -174,7 +174,7 @@ The default RPC configuration, with all settings explicitly declared (**Note:** 
     * *possible values*: `web3`,`net`,`eth`,`ops`,`personal`,`stratum`
     * *default*: "`web3, eth, ops, personal, stratum`"
 * `<vendor>` - http server implementation for rpc server
-    * *possible values*: `nano` (deprecated),`undertow` (default)
+    * *possible values*: `nano`,`undertow` (default)
 * `<cors-enabled>` - enable / disable cross origin requests against rpc server
     * *possible values*: `true`,`false` (default)
 * `<cors-origin>` - origin string populating `Access-Control-Allow-Origin` header
@@ -234,9 +234,9 @@ For security, the RPC server endpoints are grouped into "APIs" (collection of re
 
 Currently, the Aion kernel ships with two underlying http server implementations: [NanoHttpd](https://github.com/NanoHttpd/nanohttpd) and [Undertow](http://undertow.io). To switch between implementations, you can provide the `<vendor>` option to be either "*nano*" for NanoHttpd or "*undertow*" for Undertow. 
 
-**Note that the NanoHttpd implementation (`nano`) is deprecated and support for it will be dropped in the future.**
-
 **Note** that we recommend using **Undertow** since it's an actively maintained codebase from JBoss and is widely used in production systems.
+
+**Note** that the NanoHttpd implementation (`nano`) is slated to be deprecated in the future.
 
 > **Note** that in the absence of a vendor option specified, the Aion Kernel defaults to **Undertow**.
 
