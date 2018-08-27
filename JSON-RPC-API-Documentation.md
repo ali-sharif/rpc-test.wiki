@@ -199,7 +199,7 @@ The default RPC configuration, with all settings explicitly declared (**Note:** 
 * `<io-threads>` - (*Undertow* only) number of io threads allocated for handling nio message reads / writes
    * *possible values*: any integer in range [1, 65535] (inputs out-of-range sets value to default)
    * *default*: Undertow: `Math.max(Runtime.getRuntime().availableProcessors(), 2)`
-* `<request-queue-size>` - size of queue for enqueuing requests if all worker threads have been dispatched
+* `<request-queue-size>` - (*Undertow* only) size of queue for enqueuing requests if all worker threads have been dispatched
    * *possible values*: any integer in range [1, Integer.MAX_VALUE] (inputs out-of-range sets value to default)
    * *default*: NanoHttpd & Undertow: Unbounded
 * `<filters-enabled>` - enable / disable filters in rpc server
@@ -284,9 +284,11 @@ Defaults (if unset):
 
 > Note that unless you really know what you're doing, **we DO NOT recommend you use this setting and leave the queue size unbounded**. If you really need to be rate-limiting requests, please use a "front-end" http server which exposes a more easy-to-use interface to do rate-limiting.
 
+**Note** that this is an *Undertow* only setting. For *nano*, requests are always unbounded. 
+
 The `<request-queue-size>` setting affects throughput under heavy constant and bursty request loads. If a request arrives at the RPC server and no worker threads are available to handle the request, the request gets enqueued in a queue until a worker is available for dispatch. This setting lets you size this queue. In general, you should leave this queue size unbounded, unless you are running a public facing api and are concerned about DOS attacks. If you do decide to set this, set this at a fairly large number (at least 4096) to account for occasional bursty traffic. In addition, if you are using *Undertow*, enabling this setting will give you mild performance penalty, since enabling this feature adds the [RequestLimitingHandler](http://undertow.io/javadoc/1.3.x/io/undertow/server/handlers/RequestLimitingHandler.html) in the handler chain. 
 
-**Note** that if a request arrives at the RPC server and a queue size is provided and the queue becomes full, the caller will start getting 500 (internal server) errors, until the queue can be cleared out to enqueue more requests. 
+**Note** that if a request arrives at the RPC server and a queue size is provided and the queue becomes full, depending on the http client's timeout setting, the caller will start getting request failures, until the queue can be cleared out to enqueue more requests. 
 
 Defaults (if unset):
 * *Undertow*: Unbounded
