@@ -129,6 +129,9 @@ Following are the details on the Aion Kernel RPC server's non-compliance with th
 
 The following is an overview of all the setting exposed for the RPC server. For typical use-cases, you only need to worry about setting the ip and port correctly as the defaults out of the box should be sufficient. For advanced users or users running the RPC server in a production setting, the following sections provide details on exactly what each configuration setting does and when to use it.
 
+**Note that if any of the settings are not declared in the config file, the defaults are used to configure the RPC server.** 
+
+The default RPC configuration, with all settings explicitly declared (**Note:** only declare the settings you wish to explicitly set and control. Declaring all the settings with their defaults will increase the verbosity of your configuration file.):  
 ```xml
 <rpc active="true" ip="127.0.0.1" port="8545">
     <apis-enabled>web3,eth,ops,personal,stratum</apis-enabled>
@@ -146,15 +149,15 @@ The following is an overview of all the setting exposed for the RPC server. For 
 
     <stuck-thread-detector-enabled>true</stuck-thread-detector-enabled>
 
-    <worker-threads>16</worker-threads>
-    <io-threads>2</io-threads>
-    <request-queue-size>4096</request-queue-size>
+    <worker-threads>-1</worker-threads>
+    <io-threads>-1</io-threads>
+    <request-queue-size>-1</request-queue-size>
 
     <filters-enabled>true</filters-enabled>
 </rpc>
 ```
 
-### 4.1 RPC Base Properties
+### 4.1 Connection Settings
 
 * `active` - enables / disables the rpc server module. 
    * *possible values*: `false`, `true` (default)
@@ -165,7 +168,7 @@ The following is an overview of all the setting exposed for the RPC server. For 
     * *possible values*: any integer in range [1, 65535]
     * *default*: `8545`
 
-### 4.2 RPC Settings
+### 4.2 Feature Toggles
 
 * `<apis-enabled>` - comma-separated list of enabled api submodules
     * *possible values*: `web3`,`net`,`eth`,`ops`,`personal`,`stratum`
@@ -183,16 +186,21 @@ The following is an overview of all the setting exposed for the RPC server. For 
    * *possible values*: any valid file path
 * `<ssl>.<unsecured-pass>` - password for ssl certificate file
    * *possible values*: any valid string
+
+### 4.2 Advanced Settings
+
+> **Note** that in most situations, there should be no reason to set or even declare these settings in your config file. Do not set these configurations unless you know exactly what you're doing.
+
 * `<stuck-thread-detector-enabled>` - enable / disable stuck thread detector
    * *possible values*: `false`, `true` (default)
 * `<worker-threads>` - maximum number of threads allocated for handling rpc requests
-   * *possible values*: any integer in range [1, 65535]
+   * *possible values*: any integer in range [1, 65535] (inputs out-of-range sets value to default)
    * *default*: NanoHttpd & Undertow: `Math.max(Runtime.getRuntime().availableProcessors(), 2) * 8`
 * `<io-threads>` - (*Undertow* only) number of io threads allocated for handling nio message reads / writes
-   * *possible values*: any integer in range [1, 65535]
+   * *possible values*: any integer in range [1, 65535] (inputs out-of-range sets value to default)
    * *default*: Undertow: `Math.max(Runtime.getRuntime().availableProcessors(), 2)`
 * `<request-queue-size>` - size of queue for enqueuing requests if all worker threads have been dispatched
-   * *possible values*: any integer in range [1, Integer.MAX_VALUE]
+   * *possible values*: any integer in range [1, Integer.MAX_VALUE] (inputs out-of-range sets value to default)
    * *default*: NanoHttpd & Undertow: Unbounded
 * `<filters-enabled>` - enable / disable filters in rpc server
    * *possible values*: `false`, `true` (default)
