@@ -216,7 +216,7 @@ The default RPC configuration, with all settings explicitly declared (**Note:** 
 * `<ssl>.<unsecured-pass>` - password for ssl certificate file
    * *possible values*: any valid string
 
-### 4.2 Advanced Settings
+### 4.3 Advanced Settings
 
 > **Note** that in most situations, there should be no reason to set or even declare these settings in your config file. Do not set these configurations unless you know exactly what you're doing.
 
